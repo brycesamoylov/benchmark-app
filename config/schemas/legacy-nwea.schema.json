@@ -1,0 +1,88 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "bindings": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Bindings",
+      "type": "object"
+    },
+    "wording_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Wording Sha256",
+      "type": "string"
+    },
+    "school_year": {
+      "pattern": "^20\\d{2}-20\\d{2}$",
+      "title": "School Year",
+      "type": "string"
+    },
+    "season": {
+      "enum": [
+        "Fall",
+        "Winter",
+        "Spring"
+      ],
+      "title": "Season",
+      "type": "string"
+    },
+    "population": {
+      "minLength": 1,
+      "title": "Population",
+      "type": "string"
+    },
+    "subjects": {
+      "items": {
+        "enum": [
+          "Language Arts",
+          "Mathematics"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Subjects",
+      "type": "array"
+    },
+    "components": {
+      "items": {
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "minItems": 1,
+      "title": "Components",
+      "type": "array"
+    },
+    "note_template": {
+      "title": "Note Template",
+      "type": "string"
+    }
+  },
+  "required": [
+    "bindings",
+    "wording_sha256",
+    "school_year",
+    "season",
+    "population",
+    "subjects",
+    "components",
+    "note_template"
+  ],
+  "title": "LegacyNWEA",
+  "type": "object"
+}

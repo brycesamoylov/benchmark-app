@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "GoalEvaluationRule": {
+      "additionalProperties": false,
+      "description": "Explicit evaluation mapping for one source goal.",
+      "properties": {
+        "goal_id": {
+          "title": "Goal Id",
+          "type": "string"
+        },
+        "evaluation_grain": {
+          "enum": [
+            "district",
+            "portfolio",
+            "building"
+          ],
+          "title": "Evaluation Grain",
+          "type": "string"
+        },
+        "combination": {
+          "default": "all",
+          "enum": [
+            "all",
+            "any"
+          ],
+          "title": "Combination",
+          "type": "string"
+        },
+        "status_label": {
+          "title": "Status Label",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/GoalRuleComponent"
+          },
+          "minItems": 1,
+          "title": "Components",
+          "type": "array"
+        }
+      },
+      "required": [
+        "goal_id",
+        "evaluation_grain",
+        "status_label",
+        "components"
+      ],
+      "title": "GoalEvaluationRule",
+      "type": "object"
+    },
+    "GoalRuleComponent": {
+      "additionalProperties": false,
+      "description": "One required metric threshold within a goal rule.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "domain": {
+          "enum": [
+            "assessment",
+            "attendance",
+            "graduation"
+          ],
+          "title": "Domain",
+          "type": "string"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "eq"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "number"
+        },
+        "unit": {
+          "default": "percent",
+          "enum": [
+            "percent",
+            "count"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "assessment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assessment"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade"
+        },
+        "group": {
+          "default": "all_students",
+          "title": "Group",
+          "type": "string"
+        },
+        "cohort_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cohort Length"
+        }
+      },
+      "required": [
+        "id",
+        "domain",
+        "metric",
+        "operator",
+        "target"
+      ],
+      "title": "GoalRuleComponent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned root document for tracked evaluation rules.",
+  "properties": {
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/GoalEvaluationRule"
+      },
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "rules"
+  ],
+  "title": "GoalRuleFile",
+  "type": "object"
+}

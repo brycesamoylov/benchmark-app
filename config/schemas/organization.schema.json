@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "default": "1",
+      "title": "Version",
+      "type": "string"
+    },
+    "portfolio_title": {
+      "default": "Benchmark Portfolio",
+      "title": "Portfolio Title",
+      "type": "string"
+    },
+    "aliases": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "object"
+    },
+    "display_names": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Display Names",
+      "type": "object"
+    },
+    "school_aliases": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "School Aliases",
+      "type": "object"
+    },
+    "catalog_counts": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "schools",
+              "authorizer",
+              "supporting",
+              "micip"
+            ]
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Catalog Counts"
+    },
+    "legacy_nwea": {
+      "additionalProperties": true,
+      "title": "Legacy Nwea",
+      "type": "object"
+    },
+    "policies": {
+      "additionalProperties": true,
+      "title": "Policies",
+      "type": "object"
+    }
+  },
+  "title": "Organization",
+  "type": "object"
+}

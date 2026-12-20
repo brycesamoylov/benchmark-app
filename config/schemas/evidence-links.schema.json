@@ -1,0 +1,20 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "version": {
+      "default": "1",
+      "title": "Version",
+      "type": "string"
+    },
+    "mappings": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Mappings",
+      "type": "array"
+    }
+  },
+  "title": "EvidenceLinks",
+  "type": "object"
+}

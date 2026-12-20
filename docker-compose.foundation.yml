@@ -1,0 +1,15 @@
+# Optional, independent infrastructure; the Benchmark dashboard uses SQLite.
+services:
+  db:
+    image: docker.io/library/postgres:16-alpine
+    profiles: [foundation]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Select a foundation user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local foundation password}
+      POSTGRES_DB: ${POSTGRES_DB:-academic_platform}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+volumes:
+  pgdata:

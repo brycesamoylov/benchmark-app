@@ -1,0 +1,326 @@
+{
+  "$defs": {
+    "Instructions": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "replace_testing_window",
+            "upsert_affected_districts"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "unique_result_key": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unique Result Key",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "unique_result_key"
+      ],
+      "title": "Instructions",
+      "type": "object"
+    },
+    "Privacy": {
+      "additionalProperties": false,
+      "properties": {
+        "contains_student_level_records": {
+          "const": false,
+          "title": "Contains Student Level Records",
+          "type": "boolean"
+        },
+        "small_group_suppression_enabled": {
+          "const": true,
+          "title": "Small Group Suppression Enabled",
+          "type": "boolean"
+        },
+        "minimum_n": {
+          "maximum": 10000,
+          "minimum": 10,
+          "title": "Minimum N",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contains_student_level_records",
+        "small_group_suppression_enabled",
+        "minimum_n"
+      ],
+      "title": "Privacy",
+      "type": "object"
+    },
+    "Result": {
+      "additionalProperties": false,
+      "properties": {
+        "district_name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "District Name",
+          "type": "string"
+        },
+        "school_name": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "School Name"
+        },
+        "level": {
+          "enum": [
+            "district",
+            "building"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "term": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Term",
+          "type": "string"
+        },
+        "school_year": {
+          "pattern": "^20\\d{2}-20\\d{2}$",
+          "title": "School Year",
+          "type": "string"
+        },
+        "season": {
+          "enum": [
+            "Fall",
+            "Winter",
+            "Spring"
+          ],
+          "title": "Season",
+          "type": "string"
+        },
+        "subject": {
+          "enum": [
+            "Language Arts",
+            "Mathematics"
+          ],
+          "title": "Subject",
+          "type": "string"
+        },
+        "metric": {
+          "maxLength": 100,
+          "title": "Metric",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "n": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "N"
+        },
+        "numerator": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Numerator"
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Denominator"
+        },
+        "population": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Population",
+          "type": "string"
+        },
+        "target_source": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Source"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "no_data",
+            "suppressed_small_group"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "suppressed_below_n": {
+          "anyOf": [
+            {
+              "minimum": 10,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Suppressed Below N"
+        }
+      },
+      "required": [
+        "district_name",
+        "school_name",
+        "level",
+        "term",
+        "school_year",
+        "season",
+        "subject",
+        "metric",
+        "value",
+        "n",
+        "numerator",
+        "denominator",
+        "population",
+        "target_source",
+        "notes",
+        "status",
+        "suppressed_below_n"
+      ],
+      "title": "Result",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "export_type": {
+      "enum": [
+        "full",
+        "incremental"
+      ],
+      "title": "Export Type",
+      "type": "string"
+    },
+    "term": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Term",
+      "type": "string"
+    },
+    "school_year": {
+      "pattern": "^20\\d{2}-20\\d{2}$",
+      "title": "School Year",
+      "type": "string"
+    },
+    "season": {
+      "enum": [
+        "Fall",
+        "Winter",
+        "Spring"
+      ],
+      "title": "Season",
+      "type": "string"
+    },
+    "affected_districts": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 1000,
+      "title": "Affected Districts",
+      "type": "array"
+    },
+    "import_instructions": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Instructions"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "privacy": {
+      "$ref": "#/$defs/Privacy"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/Result"
+      },
+      "maxItems": 50000,
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "source",
+    "export_type",
+    "term",
+    "school_year",
+    "season",
+    "affected_districts",
+    "privacy",
+    "results"
+  ],
+  "title": "Export",
+  "type": "object"
+}

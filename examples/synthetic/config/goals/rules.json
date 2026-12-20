@@ -1,0 +1,80 @@
+{
+  "version": "synthetic-1",
+  "rules": [
+    {
+      "goal_id": "CIR:micip:1",
+      "evaluation_grain": "district",
+      "combination": "all",
+      "status_label": "Synthetic attendance threshold",
+      "components": [
+        {
+          "id": "attendance",
+          "domain": "attendance",
+          "metric": "attendance_rate",
+          "operator": "gte",
+          "target": 92,
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "goal_id": "UMB:micip:4",
+      "evaluation_grain": "district",
+      "combination": "all",
+      "status_label": "Synthetic absence threshold",
+      "components": [
+        {
+          "id": "absence",
+          "domain": "attendance",
+          "metric": "chronic_absenteeism_rate",
+          "operator": "lte",
+          "target": 22,
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "goal_id": "SOL:micip:3",
+      "evaluation_grain": "district",
+      "combination": "all",
+      "status_label": "Synthetic paired conditions",
+      "components": [
+        {
+          "id": "attendance",
+          "domain": "attendance",
+          "metric": "attendance_rate",
+          "operator": "gte",
+          "target": 87,
+          "unit": "percent"
+        },
+        {
+          "id": "absence",
+          "domain": "attendance",
+          "metric": "chronic_absenteeism_rate",
+          "operator": "lte",
+          "target": 22,
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "goal_id": "LYR:micip:1",
+      "evaluation_grain": "district",
+      "combination": "all",
+      "status_label": "Synthetic assessment threshold",
+      "components": [
+        {
+          "id": "math",
+          "domain": "assessment",
+          "metric": "percent_proficient",
+          "operator": "gte",
+          "target": 45,
+          "unit": "percent",
+          "assessment": "M-STEP",
+          "subject": "Math",
+          "grade": "all"
+        }
+      ]
+    }
+  ]
+}

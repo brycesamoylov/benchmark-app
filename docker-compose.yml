@@ -1,0 +1,45 @@
+name: benchmark
+
+x-runtime: &runtime
+  build: .
+  image: benchmark:local
+  init: true
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,size=256m,mode=1777
+  stop_grace_period: 30s
+  healthcheck:
+    test: [CMD, python, -m, packages.container_runtime, health]
+    interval: 30s
+    timeout: 5s
+    start_period: 20s
+    retries: 3
+
+services:
+  api:
+    <<: *runtime
+    environment:
+      # Operational uploads require separate private-host configuration/access control.
+      APP_ENV: development
+      SETUP_ALLOW_OPERATIONAL: "false"
+    volumes:
+      - benchmark-data:/var/lib/benchmark
+    ports:
+      - "127.0.0.1:${BENCHMARK_PORT:-8080}:8000"
+
+  demo:
+    <<: *runtime
+    profiles: [demo]
+    environment:
+      BENCHMARK_DEMO: "true"
+    volumes:
+      - benchmark-demo:/var/lib/benchmark
+    ports:
+      - "127.0.0.1:${BENCHMARK_DEMO_PORT:-8081}:8000"
+
+volumes:
+  benchmark-data:
+  benchmark-demo:

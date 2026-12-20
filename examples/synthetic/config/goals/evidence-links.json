@@ -1,0 +1,107 @@
+{
+  "version": "synthetic-1",
+  "mappings": [
+    {
+      "goal_id": "CIR:authorizer:1",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "cc72fe924e889f0dff7516d9536d03d5ceba391d58ca4c97030f73e60549f64b",
+      "nwea_metric_mapping": {
+        "approved": true,
+        "school_year": "2025-2026",
+        "season": "Spring",
+        "population": "All tested students",
+        "subjects": [
+          "Language Arts",
+          "Mathematics"
+        ],
+        "metric": "percent_meeting_contract_rit_target",
+        "target": 72,
+        "calculator_version": "synthetic-1",
+        "complete_goal": true,
+        "calculation": "Independently authored fictional contract threshold."
+      }
+    },
+    {
+      "goal_id": "CIR:authorizer:2",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "3ea52ab1a7d800f701c44eea25222ae0e7462c551d910ce57deed078165b7192"
+    },
+    {
+      "goal_id": "UMB:authorizer:1",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "4dad528b66ec3966b5baed314490cf34e9c49ccaa9a6e22657098247c0125e06",
+      "nwea_metric_mapping": {
+        "approved": true,
+        "school_year": "2025-2026",
+        "season": "Spring",
+        "population": "All tested students",
+        "subjects": [
+          "Language Arts",
+          "Mathematics"
+        ],
+        "metric": "percent_meeting_contract_rit_target",
+        "target": 59,
+        "calculator_version": "synthetic-1",
+        "complete_goal": true,
+        "calculation": "Independently authored fictional contract threshold."
+      }
+    },
+    {
+      "goal_id": "UMB:authorizer:2",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "969f6e86e4e10bba8e1fde03094a114d44f95c121781e9eb30eab40b2cadeaec"
+    },
+    {
+      "goal_id": "UMB:authorizer:3",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "8df54beb3afabd203c0ea3d8eac87aa3e954364c43525604b03d24f372905273"
+    },
+    {
+      "goal_id": "UMB:authorizer:4",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "9540d6d8058154b2a59fc05a39bdbbb251575908ce24135855e5c335d72314f1"
+    },
+    {
+      "goal_id": "SOL:authorizer:1",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "b789e3fddb7a6526c610a699cf4e2a822bf221bf4e08781d53e4015fe55e7548"
+    },
+    {
+      "goal_id": "SOL:authorizer:2",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "e560b7d8be899bc67c39a057936eac21caed0594cf05d9cf0e97e93711319351"
+    },
+    {
+      "goal_id": "SOL:authorizer:3",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "f5678013e281088af1a431d6688f6abcecadedc156fbfb94def46de977de79fd"
+    },
+    {
+      "goal_id": "SOL:authorizer:4",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "0357fc97dd2f782b261a39c3b7ed5e6169cd76a51badde3014bd100fb1a4350a"
+    },
+    {
+      "goal_id": "LYR:authorizer:1",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "946b56ec61a95140ea9e851032a89ad2e1bcc1c485037e27e42b28d982933341"
+    },
+    {
+      "goal_id": "LYR:authorizer:2",
+      "kind": "missing",
+      "reason": "Synthetic evidence has not been supplied.",
+      "wording_sha256": "be6a7b7422e8038588f4e960af8c804568cdc5e4dba54640ad398c8b0f72ffbd"
+    }
+  ]
+}

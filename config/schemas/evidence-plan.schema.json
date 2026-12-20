@@ -1,0 +1,34 @@
+{
+  "additionalProperties": true,
+  "description": "Common reviewed mapping fields; metric-specific fields remain extensible.",
+  "properties": {
+    "goal_id": {
+      "minLength": 1,
+      "title": "Goal Id",
+      "type": "string"
+    },
+    "kind": {
+      "minLength": 1,
+      "title": "Kind",
+      "type": "string"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "wording_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Wording Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "goal_id",
+    "kind",
+    "reason",
+    "wording_sha256"
+  ],
+  "title": "EvidencePlan",
+  "type": "object"
+}

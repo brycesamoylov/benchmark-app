@@ -1,0 +1,230 @@
+[
+  {
+    "id": "nwea",
+    "name": "NWEA growth",
+    "location": "NWEA Growth → Data → Import (or Schools → Paste data)",
+    "href": "/nwea/",
+    "format": "Copy and paste · eight columns · no header row",
+    "usedBy": "NWEA overview, school comparisons, trends, and board reports.",
+    "headersLabel": "Column order — descriptions only; do not paste these as headers",
+    "headers": [
+      "ELA school acronym",
+      "ELA Median Growth",
+      "ELA % Meeting Growth",
+      "ELA Average Achievement Percentile",
+      "Math school acronym",
+      "Math Median Growth",
+      "Math % Meeting Growth",
+      "Math Average Achievement Percentile"
+    ],
+    "notes": [
+      "Copy the eight data columns from Google Sheets or Excel and paste as tab-separated rows. Keep ELA and Math in separate four-column blocks; either block may be empty.",
+      "Select one academic ending year and one period per paste. For example, 2026 means 2025–26. Periods are Fall to Fall, Fall to Winter, or Fall to Spring.",
+      "Values must be 0–100; an optional % sign is accepted. Blank metrics stay missing. Match school acronyms in the preview, resolve any unmatched schools, then Apply."
+    ]
+  },
+  {
+    "id": "nwea-results",
+    "name": "NWEA Results (local calculator)",
+    "location": "NWEA Results → Data & imports → Preview JSON → Import aggregate results",
+    "href": "/nwea-results/",
+    "format": "Aggregate-only JSON · schema 1.1 · up to 50 MB",
+    "usedBy": "NWEA Performance achievement/growth cards, building breakdown, population comparison, and imported-period history. Separate from NWEA Growth and goal evaluation.",
+    "headersLabel": "Required top-level JSON fields",
+    "headers": [
+      "schema_version",
+      "source",
+      "export_type",
+      "term",
+      "school_year",
+      "season",
+      "affected_districts",
+      "privacy",
+      "results"
+    ],
+    "additionalHeaders": [
+      "district_name",
+      "school_name",
+      "level",
+      "term",
+      "school_year",
+      "season",
+      "subject",
+      "metric",
+      "value",
+      "n",
+      "numerator",
+      "denominator",
+      "population",
+      "target_source",
+      "notes",
+      "status",
+      "suppressed_below_n"
+    ],
+    "notes": [
+      "Use schema_version 1.1. The subject is Language Arts or Mathematics; season is Fall, Winter, or Spring. Use academic years like 2025-2026 and term Spring 2025-2026. Optional-valued result fields must be present with null when unavailable.",
+      "export_type = full replaces the entire selected year/season, including records absent from the file. Other years/windows are retained.",
+      "export_type = incremental replaces only affected_districts in the selected year/season. Stale rows within that scope are removed; other districts are retained. An empty affected-district snapshot can clear its stale records.",
+      "privacy must declare contains_student_level_records = false, small_group_suppression_enabled = true, and minimum_n of at least 10. Suppressed results must have null value, n, numerator, and denominator. Student-level fields anywhere in the JSON reject the entire file.",
+      "Benchmark defines the logical key as district_name, school_name, school_year, season, subject, population, metric. import_instructions is not required; export_type alone determines replacement scope. District results require school_name = null and level = district. Building results require a building name and level = building.",
+      "Supported achievement metrics: average_test_percentile, median_test_percentile, average_rit, median_rit, percent_at_or_above_50th_percentile, percent_meeting_contract_rit_target. Growth uses falltowinter_ or falltospring_ plus median_conditional_growth_percentile, average_conditional_growth_percentile, percent_meeting_projected_growth, average_observed_growth, or average_conditional_growth_index.",
+      "Preview before importing. If the file or affected stored data changes after preview, preview again. Benchmark stores validated aggregates and audit summaries, never the uploaded file or rejected fields. See docs/NWEA_RESULTS.md for the full contract and local testing steps."
+    ]
+  },
+  {
+    "id": "assessment-history",
+    "name": "Historical assessment results",
+    "location": "Assessment Trends → Data → Import assessment workbook",
+    "href": "/assessment-trends/",
+    "format": "Excel .xlsx · worksheet: all data · up to 25 MB",
+    "usedBy": "Assessment Trends portfolio comparisons and individual school histories.",
+    "headersLabel": "Required headers — exact spelling; order may vary",
+    "headers": [
+      "School",
+      "School Year",
+      "M-STEP Math %",
+      "M-STEP ELA %",
+      "SAT Math %",
+      "SAT ELA %",
+      "PSAT Math %",
+      "PSAT ELA %"
+    ],
+    "notes": [
+      "Put headers in the first row. Use portfolio school names and school years such as 2024-25. Multiple years may appear in this historical table.",
+      "M-STEP represents All Grades; PSAT represents 8th Grade; SAT represents 11th Grade. Percentages can be numeric percentages or spreadsheet fractions. Blanks and suppression markers are retained.",
+      "In this legacy format, 2.5% is treated as the historical suppression placeholder (<5%), not an actual 2.5% result.",
+      "Upload, Preview, resolve school matches if needed, then Apply. A Google Sheet must be downloaded as Microsoft Excel (.xlsx) for this importer."
+    ]
+  },
+  {
+    "id": "assessment-statewide",
+    "name": "Statewide assessment export",
+    "location": "Data Status → Import MI School Data → Preview import → Confirm import",
+    "href": "/data/#mi-school-data-import",
+    "format": "CSV or Excel .xlsx · headers in the first row · up to 25 MB",
+    "usedBy": "Overview, Performance, School, Compare, and Assessment Trends, using each measure’s imported school year.",
+    "headersLabel": "Required identity headers (order may vary)",
+    "headers": [
+      "Location",
+      "School Year",
+      "Report Category"
+    ],
+    "additionalHeaders": [
+      "% Met Benchmark {Assessment} - {Subject} ({Grade})",
+      "# Met Benchmark {Assessment} - {Subject} ({Grade})"
+    ],
+    "notes": [
+      "Use the full K–12 export or a smaller statewide district report. Match by official District Code and Building Code. Without a District Code column, Location must end in its five-digit official district code.",
+      "Recognized measure columns can appear in any order. Extra aggregate columns are ignored. Student-level and personal-information headers are rejected.",
+      "Only supplied measure columns replace values for matching school / year / group / assessment / grade. Previous years, omitted schools, and omitted columns remain unchanged. A supplied blank means unavailable, while suppression and bounded values remain protected.",
+      "Preview years, matched portfolio districts, included measures, statuses, and changed fields before confirming. Re-uploading the same file is blocked. NWEA JSON and School Index have separate import tools."
+    ]
+  },
+  {
+    "id": "school-index",
+    "name": "School Index and support categories",
+    "location": "School Index → Data → Import School Index workbook",
+    "href": "/school-index/",
+    "format": "Excel .xlsx · any worksheet name · up to 25 MB",
+    "usedBy": "School Index scores, component scores, and ATS / TSI / CSI building lists.",
+    "headersLabel": "Required headers — exact spelling; order may vary",
+    "headers": [
+      "SchoolYear",
+      "ISDCode",
+      "ISDName",
+      "DistrictCode",
+      "DistrictName",
+      "BuildingCode",
+      "BuildingName",
+      "CharterAuthorizer",
+      "CharterManagement",
+      "ActualGradeListSearchable",
+      "AuthorizedEducationalSettings",
+      "SchoolEmphasis",
+      "SchoolStatus",
+      "CloseDate",
+      "OverallIndex",
+      "GrowthIndex",
+      "ProficiencyIndex",
+      "GraduationIndex",
+      "ELProgressIndex",
+      "SchoolQualityIndex",
+      "SubjectParticipationIndex",
+      "ELParticipationIndex",
+      "SupportCategoryName",
+      "SupportCategoryReason",
+      "SupportCategorySubgroupList",
+      "SupportCategoryNewOrRepeated"
+    ],
+    "notes": [
+      "Use the full statewide School Index export. Exactly one worksheet must have all required headers in its first row; extra columns are allowed.",
+      "Use one school year per workbook, formatted 2024-2025 or 2024-25. Match official building codes to the configured portfolio; preserve leading zeros.",
+      "Scores are on a 0–100 scale. Missing component scores remain missing. Preview validation before Apply; support categories come from the imported building records."
+    ]
+  },
+  {
+    "id": "core",
+    "name": "Core K–12 snapshot",
+    "location": "Data Status → Import MI School Data → Preview import → Confirm import",
+    "format": "CSV or Excel .xlsx · headers in the first row · up to 25 MB",
+    "usedBy": "Overview, Performance, School, Compare, and Assessment Trends, using each measure’s imported school year.",
+    "headersLabel": "Required identity headers (order may vary)",
+    "headers": [
+      "Location",
+      "School Year",
+      "Report Category"
+    ],
+    "additionalHeaders": [
+      "% Met Benchmark {Assessment} - {Subject} ({Grade})",
+      "# Met Benchmark {Assessment} - {Subject} ({Grade})",
+      "Student Count …",
+      "% of Total Students …",
+      "Attendance / Chronically Absent measures",
+      "4-Year / 5-Year / 6-Year cohort measures"
+    ],
+    "notes": [
+      "Use the full K–12 export or a smaller statewide district report. Match by official District Code and Building Code. Without a District Code column, Location must end in its five-digit official district code.",
+      "Recognized measure columns can appear in any order. Extra aggregate columns are ignored. Student-level and personal-information headers are rejected.",
+      "Only supplied measure columns replace values for matching school / year / group / assessment / grade. Previous years, omitted schools, and omitted columns remain unchanged. A supplied blank means unavailable, while suppression and bounded values remain protected.",
+      "Preview years, matched portfolio districts, included measures, statuses, and changed fields before confirming. Re-uploading the same file is blocked. NWEA JSON and School Index have separate import tools."
+    ],
+    "href": "/data/#mi-school-data-import"
+  },
+  {
+    "id": "portfolio",
+    "name": "Portfolio membership",
+    "location": "Local configuration; no in-app CSV upload",
+    "format": "CSV · portfolio.csv in your local configuration directory",
+    "usedBy": "Defines which schools and buildings belong to Benchmark, their names, ordering, and goal links.",
+    "headersLabel": "Required headers",
+    "headers": [
+      "district_code",
+      "building_code"
+    ],
+    "additionalHeaders": [
+      "portfolio_school_id",
+      "portfolio_school_name",
+      "goal_school_key",
+      "display_order"
+    ],
+    "notes": [
+      "The additional headers are optional. Use examples/synthetic/config/portfolio.csv as a fictional format example. Keep operational membership outside the repository and retain five-digit district/building codes, including leading zeros.",
+      "Multiple buildings may share a portfolio school ID. Their school name, district, display order, and goal key must agree. Configure membership before initializing a new database. Editing the CSV does not update an existing database; plan membership changes separately and preserve existing data."
+    ]
+  },
+  {
+    "id": "goals",
+    "name": "Authorizer goals",
+    "location": "Manage Goals → edit draft → preview → publish",
+    "href": "/goal-admin/",
+    "format": "In-app goal editor; initial setup uses Markdown and JSON",
+    "usedBy": "Authorizer Goals definitions, targets, and evaluations.",
+    "headersLabel": "Spreadsheet headers",
+    "headers": [],
+    "notes": [
+      "There is no spreadsheet goal importer. Use Manage Goals for changes to definitions and evaluation rules, then preview and publish the revision.",
+      "Initial setup loads goals/catalog.md and goals/rules.json from your selected local configuration directory. Explicit path overrides are supported. The rule JSON contains version and rules; rules specify goal_id, evaluation_grain, combination, status_label, and components.",
+      "Changing a goal target does not import new assessment, attendance, or graduation evidence. Those values come from the loaded core snapshot."
+    ]
+  }
+]

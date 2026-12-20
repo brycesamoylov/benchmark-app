@@ -1,0 +1,6 @@
+portfolio_school_id,portfolio_school_name,district_code,building_code,display_order,goal_school_key
+cir,Synthetic Cirrus Elementary,10001,00101,1,CIR
+umb,Synthetic Umber Learning,10002,00201,2,UMB
+sol,Synthetic Solstice Academy,10003,00301,3,SOL
+sol,Synthetic Solstice Academy,10003,00302,3,SOL
+lyr,Synthetic Lyra Secondary,10004,00401,4,LYR

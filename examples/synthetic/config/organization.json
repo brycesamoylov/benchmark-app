@@ -1,0 +1,48 @@
+{
+  "version": "1",
+  "portfolio_title": "Entirely Synthetic Portfolio",
+  "aliases": {
+    "Synthetic Solstice Academy": "Synthetic Solstice District"
+  },
+  "display_names": {
+    "Synthetic Solstice District": "Synthetic Solstice Academy"
+  },
+  "catalog_counts": {
+    "schools": 4,
+    "authorizer": 12,
+    "supporting": 3,
+    "micip": 12
+  },
+  "legacy_nwea": {
+    "bindings": {
+      "CIR:authorizer:1": "Synthetic Cirrus Elementary"
+    },
+    "wording_sha256": "989b080e4cd9d35452ba8b4ce3f8a28ec26d35bf4c71b7f790f3425868f6d887",
+    "school_year": "2025-2026",
+    "season": "Spring",
+    "population": "All tested students",
+    "subjects": [
+      "Language Arts",
+      "Mathematics"
+    ],
+    "components": [
+      [
+        "falltospring_percent_meeting_projected_growth",
+        "Students Meeting Projected Growth",
+        50,
+        "percent"
+      ]
+    ],
+    "note_template": "Synthetic selected growth target. Both subjects are required. {subject_summary}"
+  },
+  "policies": {
+    "college_readiness_targets": {
+      "ELA": 61,
+      "Math": 43
+    }
+  },
+  "school_aliases": {
+    "fictional-cirrus": "cir",
+    "fictional-solstice": "sol"
+  }
+}
